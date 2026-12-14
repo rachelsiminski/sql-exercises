@@ -43,3 +43,4 @@ FROM products;
 -- 9. List all suppliers.
 SELECT *
 FROM suppliers;
+--adding this comment so i can push
