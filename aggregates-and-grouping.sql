@@ -21,18 +21,28 @@ SELECT MAX(UnitPrice) as highest_price
 FROM products;
 
 -- 6. What is the supplier ID of each supplier and the number of items they supply?  
-SELECT SupplierID, COUNT(*)
-FROM products; 
-
 -- You can answer this query by only looking at the Products table. 
+SELECT SupplierID, COUNT(*)
+FROM products
+GROUP BY SupplierID; 
 
 -- 7. What is the category ID of each category and the average price of each item in the 
 -- category?  You can answer this query by only looking at the Products table. 
+SELECT SupplierID, AVG(UnitPrice)
+FROM products
+GROUP BY SupplierID;
 
 -- 8. For suppliers that provide at least 5 items to Northwind, what is the supplier ID of 
 -- each supplier and the number of items they supply?  You can answer this query 
 -- by only looking at the Products table. 
+SELECT SupplierID, COUNT(*)
+FROM products
+GROUP BY SupplierID
+HAVING COUNT(*) >= 5; 
 
 -- 9. List the product id, product name, and inventory value (unit price * units on 
 -- hand).  Sort the results in descending order by value.  If two or more have the 
 -- same value, order by product name. 
+SELECT ProductID, ProductName, (UnitPrice * UnitsInStock) AS InventoryValue
+FROM products
+ORDER BY InventoryValue DESC, ProductName;
