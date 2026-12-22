@@ -8,7 +8,7 @@ FROM suppliers;
 
 -- 2. Add a new product provided by that supplier 
 INSERT INTO products (ProductName, UnitPrice, SupplierID)
-VALUES ("Book", 15, 31);
+VALUES ('Book', 15, (SELECT SupplierID FROM suppliers WHERE CompanyName = 'The Cabled Fable'));
 SELECT *
 FROM products;
 
@@ -21,20 +21,20 @@ INNER JOIN suppliers
 -- 4. Raise the price of your new product by 15%. 
 UPDATE products
 SET UnitPrice = UnitPrice * 1.15
-WHERE ProductID = 80;
+WHERE ProductName = 'Book';
 
 -- 5. List the products and prices of all products from that supplier. 
 SELECT ProductName, UnitPrice
 FROM products
-WHERE SupplierID = 31;
+WHERE SupplierID = (SELECT SupplierID FROM suppliers WHERE CompanyName = 'The Cabled Fable');
 
 -- 6. Delete the new product. 
 DELETE FROM products
-WHERE ProductID = 80;
+WHERE ProductName = 'Book';
 
 -- 7. Delete the new supplier. 
 DELETE FROM suppliers
-WHERE SupplierID = 31;
+WHERE CompanyName = 'The Cabled Fable';
 
 -- 8. List all products.  
 SELECT *
